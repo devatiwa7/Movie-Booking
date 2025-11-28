@@ -1,0 +1,13 @@
+<nav *ngIf="isLoggedIn">
+  <h1>🎬 {{ title }}</h1>
+  <div class="nav-links">
+    <span style="color: var(--text-secondary); margin-right: 1rem; font-weight: 600;">Welcome, {{ currentUser?.name
+      }}!</span>
+    <a routerLink="/home">🎥 Movies</a>
+    <a routerLink="/bookings">📋 My Bookings</a>
+    <app-theme-toggle></app-theme-toggle>
+    <button (click)="logout()">🚪 Logout</button>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>

@@ -1,0 +1,335 @@
+<div class="admin-container">
+  <!-- Header -->
+  <header class="admin-header">
+    <div class="header-content">
+      <h1>🎬 Admin Dashboard</h1>
+      <div class="header-info">
+        <span class="welcome-text">Welcome, {{ currentUser?.name }} (Admin)</span>
+        <button class="btn-secondary" (click)="goToHome()">Home</button>
+        <button class="btn-logout" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="admin-content">
+    <!-- Actions Bar -->
+    <div class="actions-bar">
+      <h2>Movie Management</h2>
+      <button class="btn-primary" (click)="openAddMovieModal()">
+        ➕ Add New Movie
+      </button>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div class="alert alert-success" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+    <div class="alert alert-error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Movies Table -->
+    <div class="movies-table-container">
+      <table class="movies-table">
+        <thead>
+          <tr>
+            <th>Poster</th>
+            <th>Title</th>
+            <th>Genre</th>
+            <th>Language</th>
+            <th>Format</th>
+            <th>Rating</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let movie of movies">
+            <td>
+              <img [src]="movie.image" [alt]="movie.title" class="movie-thumbnail">
+            </td>
+            <td>
+              <strong>{{ movie.title }}</strong>
+              <br>
+              <small>{{ movie.director }}</small>
+            </td>
+            <td>{{ movie.genre }}</td>
+            <td>{{ movie.language }}</td>
+            <td>{{ movie.format }}</td>
+            <td>⭐ {{ movie.rating }}</td>
+            <td>₹{{ movie.price }}</td>
+            <td>
+              <span class="status-badge" [class.now-showing]="movie.status === 'now-showing'" [class.upcoming]="movie.status === 'upcoming'">
+                {{ movie.status === 'now-showing' ? 'Now Showing' : 'Upcoming' }}
+              </span>
+            </td>
+            <td>
+              <button class="btn-edit" (click)="openEditMovieModal(movie)">Edit</button>
+              <button class="btn-delete" (click)="deleteMovie(movie)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="movies.length === 0" class="no-movies">
+        <p>No movies found. Add your first movie!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Movie Modal -->
+<div class="modal-overlay" *ngIf="showAddMovieModal" (click)="closeAddMovieModal()">
+  <div class="modal-content large-modal" (click)="$event.stopPropagation()">
+    <h3>Add New Movie</h3>
+
+    <form class="movie-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="title">Movie Title *</label>
+          <input type="text" id="title" [(ngModel)]="newMovie.title" name="title" placeholder="Enter movie title">
+        </div>
+
+        <div class="form-group">
+          <label for="director">Director *</label>
+          <input type="text" id="director" [(ngModel)]="newMovie.director" name="director" placeholder="Director name">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="genre">Genre *</label>
+          <input type="text" id="genre" [(ngModel)]="newMovie.genre" name="genre" placeholder="e.g., Action, Drama">
+        </div>
+
+        <div class="form-group">
+          <label for="duration">Duration *</label>
+          <input type="text" id="duration" [(ngModel)]="newMovie.duration" name="duration" placeholder="e.g., 120 min">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="language">Language *</label>
+          <select id="language" [(ngModel)]="newMovie.language" name="language">
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Tamil">Tamil</option>
+            <option value="Telugu">Telugu</option>
+            <option value="Malayalam">Malayalam</option>
+            <option value="Kannada">Kannada</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="format">Format *</label>
+          <select id="format" [(ngModel)]="newMovie.format" name="format">
+            <option value="2D">2D</option>
+            <option value="3D">3D</option>
+            <option value="IMAX">IMAX</option>
+            <option value="IMAX 3D">IMAX 3D</option>
+            <option value="4DX">4DX</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="rating">Rating *</label>
+          <input type="text" id="rating" [(ngModel)]="newMovie.rating" name="rating" placeholder="e.g., 8.5">
+        </div>
+
+        <div class="form-group">
+          <label for="price">Price (₹) *</label>
+          <input type="number" id="price" [(ngModel)]="newMovie.price" name="price" placeholder="e.g., 250">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="releaseDate">Release Date *</label>
+          <input type="date" id="releaseDate" [(ngModel)]="newMovie.releaseDate" name="releaseDate">
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status *</label>
+          <select id="status" [(ngModel)]="newMovie.status" name="status">
+            <option value="now-showing">Now Showing</option>
+            <option value="upcoming">Upcoming</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="image">Poster Image URL</label>
+        <input type="url" id="image" [(ngModel)]="newMovie.image" name="image" placeholder="https://example.com/poster.jpg">
+      </div>
+
+      <div class="form-group">
+        <label for="trailer">Trailer URL (YouTube)</label>
+        <input type="url" id="trailer" [(ngModel)]="newMovie.trailer" name="trailer" placeholder="https://www.youtube.com/watch?v=...">
+      </div>
+
+      <div class="form-group">
+        <label>Cast Members</label>
+        <div class="cast-input">
+          <input type="text" [(ngModel)]="newCastMember" name="newCastMember" placeholder="Enter actor name" (keyup.enter)="addCastMember()">
+          <button type="button" class="btn-add" (click)="addCastMember()">Add</button>
+        </div>
+        <div class="cast-list" *ngIf="getNewMovieCast().length > 0">
+          <span *ngFor="let actor of getNewMovieCast(); let i = index" class="cast-badge">
+            {{ actor }}
+            <button type="button" (click)="removeCastMember(i)">×</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description *</label>
+        <textarea id="description" [(ngModel)]="newMovie.description" name="description" rows="4" placeholder="Movie description"></textarea>
+      </div>
+    </form>
+
+    <div class="alert alert-error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="alert alert-success" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="closeAddMovieModal()">Cancel</button>
+      <button class="btn-save" (click)="addMovie()">Add Movie</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Movie Modal -->
+<div class="modal-overlay" *ngIf="showEditMovieModal" (click)="closeEditMovieModal()">
+  <div class="modal-content large-modal" (click)="$event.stopPropagation()">
+    <h3>Edit Movie: {{ selectedMovie?.title }}</h3>
+
+    <form class="movie-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="edit-title">Movie Title *</label>
+          <input type="text" id="edit-title" [(ngModel)]="editMovie.title" name="edit-title">
+        </div>
+
+        <div class="form-group">
+          <label for="edit-director">Director *</label>
+          <input type="text" id="edit-director" [(ngModel)]="editMovie.director" name="edit-director">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="edit-genre">Genre *</label>
+          <input type="text" id="edit-genre" [(ngModel)]="editMovie.genre" name="edit-genre">
+        </div>
+
+        <div class="form-group">
+          <label for="edit-duration">Duration *</label>
+          <input type="text" id="edit-duration" [(ngModel)]="editMovie.duration" name="edit-duration">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="edit-language">Language *</label>
+          <select id="edit-language" [(ngModel)]="editMovie.language" name="edit-language">
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Tamil">Tamil</option>
+            <option value="Telugu">Telugu</option>
+            <option value="Malayalam">Malayalam</option>
+            <option value="Kannada">Kannada</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-format">Format *</label>
+          <select id="edit-format" [(ngModel)]="editMovie.format" name="edit-format">
+            <option value="2D">2D</option>
+            <option value="3D">3D</option>
+            <option value="IMAX">IMAX</option>
+            <option value="IMAX 3D">IMAX 3D</option>
+            <option value="4DX">4DX</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="edit-rating">Rating *</label>
+          <input type="text" id="edit-rating" [(ngModel)]="editMovie.rating" name="edit-rating">
+        </div>
+
+        <div class="form-group">
+          <label for="edit-price">Price (₹) *</label>
+          <input type="number" id="edit-price" [(ngModel)]="editMovie.price" name="edit-price">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="edit-releaseDate">Release Date *</label>
+          <input type="date" id="edit-releaseDate" [(ngModel)]="editMovie.releaseDate" name="edit-releaseDate">
+        </div>
+
+        <div class="form-group">
+          <label for="edit-status">Status *</label>
+          <select id="edit-status" [(ngModel)]="editMovie.status" name="edit-status">
+            <option value="now-showing">Now Showing</option>
+            <option value="upcoming">Upcoming</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="edit-image">Poster Image URL</label>
+        <input type="url" id="edit-image" [(ngModel)]="editMovie.image" name="edit-image">
+      </div>
+
+      <div class="form-group">
+        <label for="edit-trailer">Trailer URL (YouTube)</label>
+        <input type="url" id="edit-trailer" [(ngModel)]="editMovie.trailer" name="edit-trailer">
+      </div>
+
+      <div class="form-group">
+        <label>Cast Members</label>
+        <div class="cast-input">
+          <input type="text" [(ngModel)]="editCastMember" name="editCastMember" placeholder="Enter actor name" (keyup.enter)="addEditCastMember()">
+          <button type="button" class="btn-add" (click)="addEditCastMember()">Add</button>
+        </div>
+        <div class="cast-list" *ngIf="getEditMovieCast().length > 0">
+          <span *ngFor="let actor of getEditMovieCast(); let i = index" class="cast-badge">
+            {{ actor }}
+            <button type="button" (click)="removeEditCastMember(i)">×</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="edit-description">Description *</label>
+        <textarea id="edit-description" [(ngModel)]="editMovie.description" name="edit-description" rows="4"></textarea>
+      </div>
+    </form>
+
+    <div class="alert alert-error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="alert alert-success" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="closeEditMovieModal()">Cancel</button>
+      <button class="btn-save" (click)="updateMovie()">Update Movie</button>
+    </div>
+  </div>
+</div>

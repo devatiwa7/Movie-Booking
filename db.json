@@ -1,0 +1,337 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "test@example.com",
+      "password": "password123",
+      "name": "Test User",
+      "role": "user"
+    },
+    {
+      "id": "2",
+      "email": "admin@example.com",
+      "password": "admin123",
+      "name": "Admin",
+      "role": "admin"
+    },
+    {
+      "name": "Devanshu Tiwari",
+      "email": "dev@gmail.com",
+      "password": "123456",
+      "id": "3",
+      "role": "user"
+    }
+  ],
+  "movies": [
+    {
+      "id": "1",
+      "title": "URI: The Surgical Strike",
+      "genre": "Action, Drama",
+      "duration": "138 min",
+      "rating": "8.9",
+      "price": 250,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZC6Sky1OhpfJWciD0wr9rwEJQJqCa9I5RyA&s",
+      "language": "Hindi",
+      "format": "2D",
+      "cast": [
+        "Vicky Kaushal",
+        "Yami Gautam",
+        "Paresh Rawal"
+      ],
+      "director": "Aditya Dhar",
+      "description": "Indian army special forces execute a covert operation, avenging the killing of fellow army men at their base by a terrorist group.",
+      "trailer": "https://www.youtube.com/watch?v=Cg8sbRFS3zU",
+      "releaseDate": "2019-01-11",
+      "status": "now-showing"
+    },
+    {
+      "id": "2",
+      "title": "Inception",
+      "genre": "Sci-Fi, Action",
+      "duration": "148 min",
+      "rating": "8.8",
+      "price": 200,
+      "image": "https://www.tallengestore.com/cdn/shop/products/Inception-LeonardoDiCaprio-ChristopherNolan-HollywoodSciFiMoviePoster_66029b94-50ae-494c-b11d-60a3d91268b5.jpg?v=1685582036",
+      "language": "English",
+      "format": "IMAX 3D",
+      "cast": [
+        "Leonardo DiCaprio",
+        "Joseph Gordon-Levitt",
+        "Ellen Page"
+      ],
+      "director": "Christopher Nolan",
+      "description": "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea.",
+      "trailer": "https://www.youtube.com/watch?v=YoHD9XEInc0",
+      "releaseDate": "2010-07-16",
+      "status": "now-showing"
+    },
+    {
+      "id": "3",
+      "title": "The Dark Knight",
+      "genre": "Action, Crime",
+      "duration": "152 min",
+      "rating": "9.0",
+      "price": 220,
+      "image": "https://www.tallengestore.com/cdn/shop/products/03_1acee272-fb7c-47c5-97b0-37c2bdfb600a.jpg?v=1485870150",
+      "language": "English",
+      "format": "IMAX",
+      "cast": [
+        "Christian Bale",
+        "Heath Ledger",
+        "Aaron Eckhart"
+      ],
+      "director": "Christopher Nolan",
+      "description": "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest tests.",
+      "trailer": "https://www.youtube.com/watch?v=EXeTwQWrcwY",
+      "releaseDate": "2008-07-18",
+      "status": "now-showing"
+    },
+    {
+      "id": "4",
+      "title": "Interstellar",
+      "genre": "Sci-Fi, Drama",
+      "duration": "169 min",
+      "rating": "8.6",
+      "price": 180,
+      "image": "https://images-cdn.ubuy.co.in/652f55199a6c9954080795c3-interstellar-movie-poster-12-x-18-inch.jpg",
+      "language": "English",
+      "format": "IMAX",
+      "cast": [
+        "Matthew McConaughey",
+        "Anne Hathaway",
+        "Jessica Chastain"
+      ],
+      "director": "Christopher Nolan",
+      "description": "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+      "trailer": "https://www.youtube.com/watch?v=zSWdZVtXT7E",
+      "releaseDate": "2014-11-07",
+      "status": "upcoming"
+    },
+    {
+      "id": "5",
+      "title": "The Matrix",
+      "genre": "Sci-Fi, Action",
+      "duration": "136 min",
+      "rating": "8.7",
+      "price": 250,
+      "image": "https://m.media-amazon.com/images/I/51oQqzZoZpL._AC_UF894,1000_QL80_.jpg",
+      "language": "English",
+      "format": "2D",
+      "cast": [
+        "Keanu Reeves",
+        "Laurence Fishburne",
+        "Carrie-Anne Moss"
+      ],
+      "director": "Lana Wachowski",
+      "description": "A computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers.",
+      "trailer": "https://www.youtube.com/watch?v=vKQi3bBA1y8",
+      "releaseDate": "1999-03-31",
+      "status": "now-showing"
+    },
+    {
+      "title": "Black Panther",
+      "genre": "Action",
+      "duration": "256",
+      "rating": "7.9",
+      "price": 230,
+      "image": "https://m.media-amazon.com/images/I/81dae9nZFBS._AC_UF894,1000_QL80_.jpg",
+      "language": "Hindi",
+      "format": "2D",
+      "cast": [
+        "Chandra Shekhar Jena"
+      ],
+      "director": "ABC",
+      "description": "zxc",
+      "trailer": "",
+      "releaseDate": "2025-10-30",
+      "status": "now-showing",
+      "id": "fG3SE2D"
+    }
+  ],
+  "theaters": [
+    {
+      "id": "1",
+      "name": "PVR Cinemas - Phoenix Mall",
+      "location": "Mumbai",
+      "address": "Phoenix Mall, Lower Parel, Mumbai",
+      "facilities": [
+        "Parking",
+        "Food Court",
+        "3D",
+        "IMAX"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "INOX - R City Mall",
+      "location": "Mumbai",
+      "address": "R City Mall, Ghatkopar, Mumbai",
+      "facilities": [
+        "Parking",
+        "Food Court",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Cinepolis - Andheri",
+      "location": "Mumbai",
+      "address": "Fun Republic Mall, Andheri West, Mumbai",
+      "facilities": [
+        "Parking",
+        "Food Court",
+        "4DX",
+        "Recliner Seats"
+      ]
+    }
+  ],
+  "shows": [
+    {
+      "id": "1",
+      "movieId": "1",
+      "theaterId": "1",
+      "showTime": "10:00 AM",
+      "showDate": "2025-10-31",
+      "availableSeats": 80,
+      "totalSeats": 100
+    },
+    {
+      "id": "2",
+      "movieId": "1",
+      "theaterId": "1",
+      "showTime": "01:30 PM",
+      "showDate": "2025-10-31",
+      "availableSeats": 95,
+      "totalSeats": 100
+    },
+    {
+      "id": "3",
+      "movieId": "1",
+      "theaterId": "1",
+      "showTime": "05:00 PM",
+      "showDate": "2025-10-31",
+      "availableSeats": 70,
+      "totalSeats": 100
+    },
+    {
+      "id": "4",
+      "movieId": "1",
+      "theaterId": "2",
+      "showTime": "11:00 AM",
+      "showDate": "2025-10-31",
+      "availableSeats": 88,
+      "totalSeats": 100
+    },
+    {
+      "id": "5",
+      "movieId": "2",
+      "theaterId": "1",
+      "showTime": "02:00 PM",
+      "showDate": "2025-10-31",
+      "availableSeats": 60,
+      "totalSeats": 100
+    },
+    {
+      "id": "6",
+      "movieId": "2",
+      "theaterId": "3",
+      "showTime": "06:30 PM",
+      "showDate": "2025-10-31",
+      "availableSeats": 75,
+      "totalSeats": 100
+    },
+    {
+      "id": "7",
+      "movieId": "3",
+      "theaterId": "2",
+      "showTime": "03:00 PM",
+      "showDate": "2025-10-31",
+      "availableSeats": 82,
+      "totalSeats": 100
+    },
+    {
+      "id": "8",
+      "movieId": "3",
+      "theaterId": "3",
+      "showTime": "08:00 PM",
+      "showDate": "2025-10-31",
+      "availableSeats": 55,
+      "totalSeats": 100
+    }
+  ],
+  "seats": [],
+  "coupons": [
+    {
+      "id": "1",
+      "code": "FIRST50",
+      "description": "50% off on first booking",
+      "discountType": "percentage",
+      "discountValue": 50,
+      "minAmount": 0,
+      "maxDiscount": 200,
+      "validFrom": "2025-01-01",
+      "validTo": "2025-12-31",
+      "isActive": true
+    },
+    {
+      "id": "2",
+      "code": "SAVE100",
+      "description": "₹100 off on bookings above ₹500",
+      "discountType": "fixed",
+      "discountValue": 100,
+      "minAmount": 500,
+      "maxDiscount": 100,
+      "validFrom": "2025-01-01",
+      "validTo": "2025-12-31",
+      "isActive": true
+    },
+    {
+      "id": "3",
+      "code": "WEEKEND20",
+      "description": "20% off on weekend bookings",
+      "discountType": "percentage",
+      "discountValue": 20,
+      "minAmount": 300,
+      "maxDiscount": 150,
+      "validFrom": "2025-01-01",
+      "validTo": "2025-12-31",
+      "isActive": true
+    }
+  ],
+  "bookings": [
+    {
+      "movieId": "1",
+      "movieTitle": "URI: The Surgical Strike",
+      "userId": "1",
+      "userName": "Test User",
+      "numberOfTickets": 1,
+      "totalPrice": 250,
+      "bookingDate": "2025-10-21T16:27:40.840Z",
+      "id": "1"
+    },
+    {
+      "movieId": "2",
+      "movieTitle": "Inception",
+      "userId": "3",
+      "userName": "Devanshu Tiwari",
+      "numberOfTickets": 2,
+      "totalPrice": 400,
+      "bookingDate": "2025-10-31T10:00:00.000Z",
+      "status": "confirmed",
+      "paymentStatus": "pending",
+      "id": "sQohppE"
+    },
+    {
+      "movieId": "3",
+      "movieTitle": "The Dark Knight",
+      "userId": "3",
+      "userName": "Devanshu Tiwari",
+      "numberOfTickets": 1,
+      "totalPrice": 220,
+      "bookingDate": "2025-10-31T11:00:00.000Z",
+      "status": "confirmed",
+      "paymentStatus": "paid",
+      "id": "0ntMWJk"
+    }
+  ]
+}

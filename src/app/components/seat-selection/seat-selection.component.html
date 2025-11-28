@@ -1,0 +1,77 @@
+<div class="seat-selection-container">
+  <!-- Header -->
+  <div class="header">
+    <button class="back-btn" (click)="goBack()">← Back</button>
+    <div class="booking-info">
+      <h2>{{ movieTitle }}</h2>
+      <p>{{ theaterName }} | {{ showDate }} | {{ showTime }}</p>
+    </div>
+  </div>
+
+  <!-- Screen -->
+  <div class="screen-container">
+    <div class="screen">SCREEN THIS WAY</div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item">
+      <div class="seat-icon available"></div>
+      <span>Available</span>
+    </div>
+    <div class="legend-item">
+      <div class="seat-icon selected"></div>
+      <span>Selected</span>
+    </div>
+    <div class="legend-item">
+      <div class="seat-icon booked"></div>
+      <span>Booked</span>
+    </div>
+  </div>
+
+  <!-- Seat Map -->
+  <div class="seat-map">
+    <div class="row" *ngFor="let row of rows">
+      <div class="row-label">{{ row }}</div>
+      <div class="seats">
+        <button
+          *ngFor="let seatNum of [1,2,3,4,5,6,7,8,9,10]"
+          [class]="getSeatClass(getSeatNumber(row, seatNum))"
+          (click)="toggleSeat(getSeatNumber(row, seatNum))"
+          [disabled]="isSeatBooked(getSeatNumber(row, seatNum))">
+          {{ seatNum }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Summary -->
+  <div class="booking-summary" *ngIf="selectedSeats.length > 0">
+    <div class="summary-content">
+      <div class="summary-left">
+        <h3>Selected Seats</h3>
+        <div class="selected-seats-list">
+          <span *ngFor="let seat of selectedSeats" class="seat-badge">{{ seat }}</span>
+        </div>
+      </div>
+      <div class="summary-right">
+        <div class="price-info">
+          <span>{{ selectedSeats.length }} Ticket(s)</span>
+          <span class="total-price">₹{{ getTotalPrice() }}</span>
+        </div>
+        <button class="proceed-btn" (click)="proceedToPayment()" [disabled]="loading">
+          <span *ngIf="!loading">Proceed to Book</span>
+          <span *ngIf="loading">Processing...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="alert alert-error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+  <div class="alert alert-success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+</div>

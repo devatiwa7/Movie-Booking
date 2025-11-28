@@ -1,0 +1,5 @@
+<button class="theme-toggle" (click)="toggleTheme()" [attr.aria-label]="isDark ? 'Switch to light mode' : 'Switch to dark mode'">
+  <div class="toggle-icon" [class.rotate]="!isDark">
+    <i class="bi" [ngClass]="isDark ? 'bi-moon-stars-fill' : 'bi-sun-fill'"></i>
+  </div>
+</button>

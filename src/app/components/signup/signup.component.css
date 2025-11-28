@@ -1,0 +1,59 @@
+/* Signup Component - Enhanced Styles */
+
+.form-container {
+    position: relative;
+    animation: slideInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 180deg,
+            transparent,
+            var(--accent-purple),
+            transparent 30%);
+    animation: spin 10s linear infinite reverse;
+    opacity: 0.1;
+    border-radius: 50%;
+}
+
+.form-container h2 {
+    position: relative;
+    z-index: 1;
+}
+
+.form-group {
+    position: relative;
+}
+
+.form-group input {
+    position: relative;
+    z-index: 1;
+    transition: all var(--transition-base);
+}
+
+.form-group input:focus {
+    animation: pulse 1s infinite;
+}
+
+.form-group input:valid {
+    border-color: var(--success);
+}
+
+button[type="submit"] {
+    position: relative;
+    z-index: 1;
+}
+
+.link {
+    position: relative;
+    z-index: 1;
+}
+
+.form-container:hover {
+    box-shadow: var(--shadow-xl);
+}

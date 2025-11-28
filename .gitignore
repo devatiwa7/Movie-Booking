@@ -1,0 +1,19 @@
+# Node / Angular
+node_modules/
+dist/
+.angular/
+*.log
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Java
+*.class
+*.jar
+*.war
+target/
+.classpath
+.project
+.settings/
+bin/

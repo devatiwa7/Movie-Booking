@@ -1,0 +1,222 @@
+<div class="container">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h2 style="color: white; font-size: 2rem;">Available Movies</h2>
+    <div style="display: flex; gap: 10px;">
+      <a *ngIf="isAdmin()" routerLink="/admin" style="padding: 0.75rem 1.5rem; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block;">
+        🎬 Admin Dashboard
+      </a>
+    </div>
+  </div>
+
+  <div class="movies-grid">
+    <div class="movie-card" *ngFor="let movie of movies">
+      <img [src]="movie.image" [alt]="movie.title">
+      <div class="movie-info">
+        <h3>{{ movie.title }}</h3>
+        <p><strong>Genre:</strong> {{ movie.genre }}</p>
+        <p><strong>Duration:</strong> {{ movie.duration }}</p>
+        <p><strong>Rating:</strong> ⭐ {{ movie.rating }}</p>
+        <div class="price">₹{{ movie.price }} per ticket</div>
+        <div class="movie-actions">
+          <button class="btn-book" (click)="openBookingModal(movie)">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="movies.length === 0" style="text-align: center; color: white; margin-top: 3rem;">
+    <p style="font-size: 1.2rem;">No movies available</p>
+  </div>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal-overlay" *ngIf="showBookingModal" (click)="closeBookingModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h3>Book Tickets for {{ selectedMovie?.title }}</h3>
+    
+    <div class="form-group">
+      <label for="numberOfTickets">Number of Tickets</label>
+      <input 
+        type="number" 
+        id="numberOfTickets" 
+        [(ngModel)]="numberOfTickets" 
+        min="1" 
+        max="10"
+        name="numberOfTickets">
+    </div>
+
+    <div style="margin: 1rem 0;">
+      <p><strong>Price per ticket:</strong> ₹{{ selectedMovie?.price }}</p>
+      <p><strong>Total:</strong> ₹{{ (selectedMovie?.price || 0) * numberOfTickets }}</p>
+    </div>
+
+    <div class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="success" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="closeBookingModal()">Cancel</button>
+      <button class="btn-confirm" (click)="confirmBooking()">Confirm Booking</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Movie Modal -->
+<div class="modal-overlay" *ngIf="showAddMovieModal" (click)="closeAddMovieModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h3>Add New Movie</h3>
+    
+    <div class="form-group">
+      <label for="newTitle">Title</label>
+      <input 
+        type="text" 
+        id="newTitle" 
+        [(ngModel)]="newMovie.title" 
+        name="newTitle"
+        placeholder="Enter movie title">
+    </div>
+
+    <div class="form-group">
+      <label for="newGenre">Genre</label>
+      <input 
+        type="text" 
+        id="newGenre" 
+        [(ngModel)]="newMovie.genre" 
+        name="newGenre"
+        placeholder="e.g., Action, Drama">
+    </div>
+
+    <div class="form-group">
+      <label for="newDuration">Duration</label>
+      <input 
+        type="text" 
+        id="newDuration" 
+        [(ngModel)]="newMovie.duration" 
+        name="newDuration"
+        placeholder="e.g., 120 min">
+    </div>
+
+    <div class="form-group">
+      <label for="newRating">Rating</label>
+      <input 
+        type="text" 
+        id="newRating" 
+        [(ngModel)]="newMovie.rating" 
+        name="newRating"
+        placeholder="e.g., 8.5">
+    </div>
+
+    <div class="form-group">
+      <label for="newPrice">Price (₹)</label>
+      <input 
+        type="number" 
+        id="newPrice" 
+        [(ngModel)]="newMovie.price" 
+        name="newPrice"
+        min="0"
+        placeholder="Enter ticket price">
+    </div>
+
+    <div class="form-group">
+      <label for="newImage">Image URL</label>
+      <input 
+        type="text" 
+        id="newImage" 
+        [(ngModel)]="newMovie.image" 
+        name="newImage"
+        placeholder="Enter image URL">
+    </div>
+
+    <div class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="success" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="closeAddMovieModal()">Cancel</button>
+      <button class="btn-confirm" (click)="addMovie()">Add Movie</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Movie Modal -->
+<div class="modal-overlay" *ngIf="showEditMovieModal" (click)="closeEditMovieModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h3>Edit Movie</h3>
+    
+    <div class="form-group">
+      <label for="editTitle">Title</label>
+      <input 
+        type="text" 
+        id="editTitle" 
+        [(ngModel)]="editMovie.title" 
+        name="editTitle">
+    </div>
+
+    <div class="form-group">
+      <label for="editGenre">Genre</label>
+      <input 
+        type="text" 
+        id="editGenre" 
+        [(ngModel)]="editMovie.genre" 
+        name="editGenre">
+    </div>
+
+    <div class="form-group">
+      <label for="editDuration">Duration</label>
+      <input 
+        type="text" 
+        id="editDuration" 
+        [(ngModel)]="editMovie.duration" 
+        name="editDuration">
+    </div>
+
+    <div class="form-group">
+      <label for="editRating">Rating</label>
+      <input 
+        type="text" 
+        id="editRating" 
+        [(ngModel)]="editMovie.rating" 
+        name="editRating">
+    </div>
+
+    <div class="form-group">
+      <label for="editPrice">Price (₹)</label>
+      <input 
+        type="number" 
+        id="editPrice" 
+        [(ngModel)]="editMovie.price" 
+        name="editPrice"
+        min="0">
+    </div>
+
+    <div class="form-group">
+      <label for="editImage">Image URL</label>
+      <input 
+        type="text" 
+        id="editImage" 
+        [(ngModel)]="editMovie.image" 
+        name="editImage">
+    </div>
+
+    <div class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="success" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="closeEditMovieModal()">Cancel</button>
+      <button class="btn-confirm" (click)="updateMovie()">Update Movie</button>
+    </div>
+  </div>
+</div>

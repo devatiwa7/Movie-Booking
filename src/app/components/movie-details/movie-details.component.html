@@ -1,0 +1,116 @@
+<div class="movie-details-container" *ngIf="!loading && movie">
+  <!-- Back Button -->
+  <button class="back-btn" (click)="goBack()">
+    ← Back to Movies
+  </button>
+
+  <!-- Movie Header Section -->
+  <div class="movie-header">
+    <div class="movie-poster">
+      <img [src]="movie.image" [alt]="movie.title">
+    </div>
+    
+    <div class="movie-info">
+      <h1>{{ movie.title }}</h1>
+      
+      <div class="movie-meta">
+        <span class="rating">⭐ {{ movie.rating }}</span>
+        <span class="genre">{{ movie.genre }}</span>
+        <span class="duration">{{ movie.duration }}</span>
+        <span class="language">{{ movie.language }}</span>
+        <span class="format">{{ movie.format }}</span>
+      </div>
+
+      <p class="description">{{ movie.description }}</p>
+
+      <div class="movie-credits">
+        <div class="credit-item">
+          <strong>Director:</strong> {{ movie.director }}
+        </div>
+        <div class="credit-item">
+          <strong>Cast:</strong> {{ getCastString() }}
+        </div>
+        <div class="credit-item">
+          <strong>Release Date:</strong> {{ movie.releaseDate | date: 'mediumDate' }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trailer Section -->
+  <div class="trailer-section" *ngIf="movie.trailer">
+    <h2>Watch Trailer</h2>
+    <div class="trailer-container">
+      <iframe 
+        [src]="getYouTubeEmbedUrl(movie.trailer)" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <!-- Shows Section -->
+  <div class="shows-section">
+    <h2>Select Show Time</h2>
+
+    <!-- Date Selector -->
+    <div class="date-selector">
+      <button 
+        *ngFor="let date of availableDates"
+        [class.active]="date === selectedDate"
+        (click)="selectDate(date)"
+        class="date-btn">
+        {{ formatDate(date) }}
+      </button>
+    </div>
+
+    <!-- Theater and Show Times -->
+    <div class="theaters-container" *ngIf="groupedShows.size > 0; else noShows">
+      <div class="theater-card" *ngFor="let theaterName of getTheaterKeys()">
+        <div class="theater-header">
+          <h3>{{ theaterName }}</h3>
+          <p class="theater-address" *ngIf="groupedShows.get(theaterName)?.[0]?.theater">
+            {{ groupedShows.get(theaterName)?.[0]?.theater?.address }}
+          </p>
+        </div>
+
+        <div class="show-times">
+          <button 
+            *ngFor="let show of groupedShows.get(theaterName)"
+            class="show-time-btn"
+            [class.sold-out]="show.availableSeats === 0"
+            (click)="selectShow(show)">
+            <span class="time">{{ show.showTime }}</span>
+            <span class="seats-info">
+              <span *ngIf="show.availableSeats > 0" class="available">
+                {{ show.availableSeats }} seats available
+              </span>
+              <span *ngIf="show.availableSeats === 0" class="sold-out-text">
+                SOLD OUT
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noShows>
+      <div class="no-shows">
+        <p>No shows available for the selected date.</p>
+      </div>
+    </ng-template>
+  </div>
+</div>
+
+<!-- Loading State -->
+<div class="loading-container" *ngIf="loading">
+  <div class="spinner"></div>
+  <p>Loading movie details...</p>
+</div>
+
+<!-- Error State -->
+<div class="error-container" *ngIf="errorMessage">
+  <p>{{ errorMessage }}</p>
+  <button (click)="goBack()">Go Back</button>
+</div>
