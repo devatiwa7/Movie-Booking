@@ -13,14 +13,12 @@ This application allows users to browse movies, view theaters, and book tickets.
 
 ## 📸 Screenshots
 
-![Login Page](screenshots/login.png)
-*Login Page*
-
-![Home Page](screenshots/home.png)
-*Home Page - Browse Movies*
-
-![Bookings Page](screenshots/bookings.png)
-*My Bookings Page*
+<!-- Add your screenshots here -->
+<img width="1512" height="949" alt="Image" src="https://github.com/user-attachments/assets/2e88e2b7-0595-4ad6-b6bf-c49e632bfee8" />
+<img width="1512" height="949" alt="Image" src="https://github.com/user-attachments/assets/55ce825c-5526-4d4e-a210-8b9f8c90de3a" />
+<img width="1512" height="949" alt="Image" src="https://github.com/user-attachments/assets/a039ad8e-520c-4925-b28c-5707c105254e" />
+<img width="1512" height="949" alt="Image" src="https://github.com/user-attachments/assets/87ef4b60-9b03-458b-ad68-17d72cc41c9d" />
+<img width="1512" height="949" alt="Image" src="https://github.com/user-attachments/assets/f2d6dc44-7a11-4341-9656-f505ab28c364" />
 
 
 ## 🚀 How to Install
