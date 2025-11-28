@@ -13,12 +13,15 @@ This application allows users to browse movies, view theaters, and book tickets.
 
 ## 📸 Screenshots
 
-<!-- Add your screenshots here -->
-![Dashboard](path/to/dashboard-screenshot.png)
-*Dashboard View*
+![Login Page](screenshots/login.png)
+*Login Page*
 
-![Booking](path/to/booking-screenshot.png)
-*Booking Interface*
+![Home Page](screenshots/home.png)
+*Home Page - Browse Movies*
+
+![Bookings Page](screenshots/bookings.png)
+*My Bookings Page*
+
 
 ## 🚀 How to Install
 
