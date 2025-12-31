@@ -1,0 +1,80 @@
+version: '3.8'
+
+services:
+  # MySQL Database Service
+  mysql:
+    image: mysql:8.0
+    container_name: movie-booking-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: movie_booking_db
+      MYSQL_USER: movieuser
+      MYSQL_PASSWORD: moviepass123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./backend/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - movie-booking-network
+
+  # Java Backend Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.backend
+    container_name: movie-booking-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: movie_booking_db
+      DB_USER: movieuser
+      DB_PASSWORD: moviepass123
+    ports:
+      - "8080:8080"
+    networks:
+      - movie-booking-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/movies"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Angular Frontend Service
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: movie-booking-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+    networks:
+      - movie-booking-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+# Named volumes for data persistence
+volumes:
+  mysql_data:
+    driver: local
+
+# Network configuration
+networks:
+  movie-booking-network:
+    driver: bridge
